@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derin Dünya - Başlangıç</title>
+  <style>
+    :root {
+      --bg: #12161d;
+      --panel: #202838;
+      --panel-2: #17202d;
+      --line: #566172;
+      --text: #f3ead7;
+      --muted: #b8c3ca;
+      --gold: #f5c542;
+      --green: #67c587;
+      --cyan: #62c5d9;
+      --red: #dc6b5d;
+      --purple: #9b7ce3;
+      --shadow: rgba(0, 0, 0, .4);
+      --pixel: 4px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(20, 31, 47, .72), rgba(10, 12, 18, .92)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 2px, transparent 2px 32px),
+        repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 2px, transparent 2px 32px),
+        #10141c;
+      overflow-x: hidden;
+      image-rendering: pixelated;
+    }
+
+    body.in-game .app {
+      display: none;
+    }
+
+    body.in-game .game-screen {
+      display: grid;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(245, 197, 66, .18) 0 3px, transparent 4px),
+        radial-gradient(circle at 72% 14%, rgba(98, 197, 217, .14) 0 2px, transparent 3px),
+        radial-gradient(circle at 50% 30%, rgba(255, 255, 255, .12) 0 2px, transparent 3px);
+      opacity: .8;
+    }
+
+    .ground {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 128px;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #3d6f4a 0 24px, #634431 24px 64px, #38291f 64px 100%),
+        repeating-linear-gradient(90deg, transparent 0 24px, rgba(0,0,0,.16) 24px 28px);
+      border-top: var(--pixel) solid #79b85f;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(1180px, calc(100% - 32px));
+      min-height: calc(100vh - 56px);
+      margin: 28px auto;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      padding: 12px 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 6vw, 64px);
+      line-height: .9;
+      letter-spacing: 0;
+      text-shadow: 4px 4px 0 #000;
+    }
+
+    .tagline {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .version {
+      padding: 8px 12px;
+      color: #17130a;
+      background: var(--gold);
+      border: var(--pixel) solid #fff0a7;
+      box-shadow: 4px 4px 0 var(--shadow);
+      white-space: nowrap;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(230px, 280px) minmax(320px, 1fr) minmax(260px, 330px);
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: var(--pixel) solid var(--line);
+      box-shadow: 8px 8px 0 var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 18px;
+      color: #141820;
+      background: var(--cyan);
+      border-bottom: var(--pixel) solid #b8f1f7;
+    }
+
+    .panel-body {
+      padding: 14px;
+    }
+
+    label {
+      display: block;
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      color: var(--text);
+      background: #101722;
+      border: var(--pixel) solid #6e7b8d;
+      padding: 8px 10px;
+      outline: 0;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .hero-preview {
+      display: grid;
+      place-items: center;
+      min-height: 216px;
+      margin-bottom: 14px;
+      background:
+        linear-gradient(#6aa0c9 0 56%, #4d8f53 56% 68%, #513925 68%),
+        repeating-linear-gradient(90deg, transparent 0 28px, rgba(0,0,0,.12) 28px 32px);
+      border: var(--pixel) solid #83d48a;
+      overflow: hidden;
+    }
+
+    .avatar {
+      position: relative;
+      width: 72px;
+      height: 112px;
+      transform: scale(1.45);
+    }
+
+    .head, .body, .legs, .boots, .eye, .hat, .hat-brim, .helmet-shine, .robe {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: inset -6px -6px 0 rgba(0,0,0,.18);
+    }
+
+    .hat {
+      top: 0;
+      width: 54px;
+      height: 22px;
+      z-index: 4;
+      background: var(--hat-main, #c91f24);
+      border: var(--pixel) solid #151515;
+    }
+
+    .hat-brim {
+      top: 18px;
+      width: var(--hat-brim-width, 66px);
+      height: 12px;
+      z-index: 5;
+      background: var(--hat-accent, #e6362e);
+      border: var(--pixel) solid #151515;
+    }
+
+    .avatar[data-hat="cap"] .hat {
+      border-radius: 12px 12px 0 0;
+    }
+
+    .avatar[data-hat="cap"] .hat-brim {
+      left: calc(50% + 11px);
+      width: 46px;
+    }
+
+    .avatar[data-hat="cowboy"] .hat {
+      top: 8px;
+      width: 42px;
+      height: 20px;
+      background: #8a5a2b;
+    }
+
+    .avatar[data-hat="cowboy"] .hat-brim {
+      top: 22px;
+      width: 76px;
+      background: #9a642f;
+    }
+
+    .avatar[data-hat="wizard"] .hat {
+      top: -8px;
+      width: 44px;
+      height: 42px;
+      clip-path: polygon(50% 0, 92% 100%, 8% 100%);
+      background: #7a37c7;
+      border: 0;
+      box-shadow:
+        0 0 0 var(--pixel) #151515,
+        inset -8px -8px 0 rgba(0,0,0,.22);
+    }
+
+    .avatar[data-hat="wizard"] .hat-brim {
+      top: 28px;
+      width: 74px;
+      background: #8e45dd;
+    }
+
+    .avatar[data-hat="helmet"] .hat {
+      top: 2px;
+      width: 56px;
+      height: 30px;
+      background: #8d9ba2;
+      border-radius: 14px 14px 2px 2px;
+    }
+
+    .avatar[data-hat="helmet"] .hat-brim {
+      top: 24px;
+      width: 58px;
+      background: #6f7b82;
+    }
+
+    .avatar[data-hat="helmet"] .helmet-shine {
+      display: block;
+    }
+
+    .helmet-shine {
+      display: none;
+      top: 8px;
+      left: 43px;
+      width: 12px;
+      height: 10px;
+      z-index: 6;
+      background: rgba(230, 242, 245, .7);
+    }
+
+    .head {
+      top: 26px;
+      width: 44px;
+      height: 38px;
+      background: var(--skin, #f1b58f);
+      border: var(--pixel) solid #5c3826;
+    }
+
+    .eye {
+      top: 42px;
+      left: 42px;
+      width: 6px;
+      height: 6px;
+      background: #17202d;
+      box-shadow: 12px 0 0 #17202d;
+    }
+
+    .body {
+      top: 64px;
+      width: 50px;
+      height: 38px;
+      background: var(--top-main, #26b84b);
+      border: var(--pixel) solid #182719;
+    }
+
+    .legs {
+      top: 100px;
+      width: 44px;
+      height: 20px;
+      background: var(--pants-main, #2f83bd);
+      border-left: var(--pixel) solid #1f2738;
+      border-right: var(--pixel) solid #1f2738;
+    }
+
+    .boots {
+      top: 116px;
+      width: 56px;
+      height: 10px;
+      background: #1c1715;
+    }
+
+    .avatar[data-top="hoodie"] .body::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 0;
+      width: 6px;
+      height: 26px;
+      background: #523f13;
+      box-shadow: 10px 0 0 #523f13;
+    }
+
+    .avatar[data-top="jacket"] .body::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: -4px;
+      width: 8px;
+      height: 42px;
+      background: #121820;
+      box-shadow: -16px 7px 0 -2px rgba(255,255,255,.18), 16px 7px 0 -2px rgba(255,255,255,.18);
+    }
+
+    .avatar[data-top="armor"] .body {
+      border-color: #5b3b16;
+    }
+
+    .avatar[data-pants="robe"] .legs {
+      width: 54px;
+      height: 28px;
+      background: var(--pants-main, #45484c);
+      clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+    }
+
+    .avatar[data-pants="cargo"] .legs::before {
+      content: "";
+      position: absolute;
+      left: -2px;
+      top: 5px;
+      width: 12px;
+      height: 9px;
+      background: rgba(0,0,0,.2);
+      box-shadow: 34px 0 0 rgba(0,0,0,.2);
+    }
+
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .part-option {
+      min-height: 38px;
+      color: var(--text);
+      background: #111924;
+      border: var(--pixel) solid #d9e1e8;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 rgba(0,0,0,.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .part-option.active {
+      outline: var(--pixel) solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .part-option::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      background: var(--main);
+      box-shadow: inset -7px -7px 0 rgba(0,0,0,.22);
+    }
+
+    .part-option[data-kind="hat"]::before {
+      inset: 11px 9px 9px;
+      border-radius: 10px 10px 0 0;
+      box-shadow:
+        inset -6px -6px 0 rgba(0,0,0,.2),
+        15px 10px 0 -4px var(--accent, var(--main));
+    }
+
+    .part-option[data-kind="top"]::before {
+      inset: 8px 12px;
+      clip-path: polygon(18% 0, 82% 0, 100% 22%, 82% 38%, 82% 100%, 18% 100%, 18% 38%, 0 22%);
+    }
+
+    .part-option[data-kind="pants"]::before {
+      inset: 8px 14px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 55% 45%, 45% 45%, 40% 100%, 0 100%);
+    }
+
+    .world-list {
+      display: grid;
+      gap: 10px;
+      max-height: 420px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .world {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      background: var(--panel-2);
+      border: var(--pixel) solid #4d5a6d;
+      cursor: pointer;
+    }
+
+    .world.selected {
+      border-color: var(--gold);
+      background: #273143;
+    }
+
+    .world-icon {
+      width: 58px;
+      height: 46px;
+      border: var(--pixel) solid #233143;
+      background: linear-gradient(#64a4d7 0 46%, #62a94f 46% 64%, #6b4931 64%);
+    }
+
+    .world-icon.desert {
+      background: linear-gradient(#7db9d7 0 48%, #dfc26b 48% 72%, #9b733b 72%);
+    }
+
+    .world-icon.snow {
+      background: linear-gradient(#8fc7e7 0 48%, #eef7f4 48% 70%, #7d8b9b 70%);
+    }
+
+    .world-icon.jungle {
+      background: linear-gradient(#4b8bb9 0 42%, #2f8c4f 42% 70%, #4b3426 70%);
+    }
+
+    .world strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 17px;
+    }
+
+    .world small {
+      color: var(--muted);
+    }
+
+    .pill {
+      padding: 6px 8px;
+      color: #111822;
+      background: var(--green);
+      border: var(--pixel) solid #b8f4c6;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 180px;
+      color: var(--muted);
+      text-align: center;
+      background: var(--panel-2);
+      border: var(--pixel) dashed #536174;
+      padding: 20px;
+    }
+
+    .create-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      min-height: 46px;
+      color: #111822;
+      background: var(--gold);
+      border: var(--pixel) solid #fff0a7;
+      box-shadow: 4px 4px 0 var(--shadow);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      background: #354153;
+      border-color: #7c8798;
+    }
+
+    .btn.danger {
+      color: #220f0b;
+      background: var(--red);
+      border-color: #f3a194;
+    }
+
+    .btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--shadow);
+    }
+
+    .enter {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--green);
+      border-color: #b8f4c6;
+      font-size: 18px;
+    }
+
+    .detail-card {
+      min-height: 160px;
+      background: #121a26;
+      border: var(--pixel) solid #4f5b6b;
+      padding: 12px;
+    }
+
+    .detail-card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 2px solid rgba(255,255,255,.12);
+      color: var(--muted);
+    }
+
+    .stat b {
+      color: var(--text);
+      text-align: right;
+    }
+
+    .notice {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .lobby-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #121a26;
+      border: var(--pixel) solid #4f5b6b;
+    }
+
+    .room-code {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+      padding: 10px;
+      color: #111822;
+      background: var(--gold);
+      border: var(--pixel) solid #fff0a7;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot {
+      min-height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: #0f1620;
+      border: var(--pixel) solid #3e4b5d;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .slot.ready {
+      color: #111822;
+      background: var(--green);
+      border-color: #b8f4c6;
+      font-weight: 700;
+    }
+
+    .join-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .join-row .btn {
+      min-height: 42px;
+      padding: 0 12px;
+    }
+
+    .game-screen {
+      position: relative;
+      z-index: 2;
+      display: none;
+      min-height: 100vh;
+      grid-template-rows: auto 1fr;
+      background: #0b1018;
+      overflow: hidden;
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto auto auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      background: rgba(12, 17, 25, .92);
+      border-bottom: var(--pixel) solid #475467;
+      box-shadow: 0 5px 0 var(--shadow);
+    }
+
+    .health-wrap {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .health-label, .hud-chip {
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .health-bar {
+      height: 24px;
+      background: #251016;
+      border: var(--pixel) solid #e8adb0;
+      overflow: hidden;
+    }
+
+    .health-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #d84242, #ff6b6b);
+      box-shadow: inset -8px 0 0 rgba(0,0,0,.16);
+      transition: width .15s ease;
+    }
+
+    .hud-chip {
+      padding: 8px 10px;
+      color: var(--text);
+      background: #17202d;
+      border: var(--pixel) solid #4f5b6b;
+      white-space: nowrap;
+    }
+
+    .scene {
+      position: relative;
+      min-height: 520px;
+      background:
+        linear-gradient(#5ea4d4 0 52%, #4a9550 52% 58%, #674930 58% 72%, #31261f 72%),
+        repeating-linear-gradient(90deg, transparent 0 44px, rgba(0,0,0,.12) 44px 48px);
+    }
+
+    .scene.forest {
+      background:
+        linear-gradient(#5ea4d4 0 50%, #4d9850 50% 58%, #674930 58% 72%, #31261f 72%),
+        repeating-linear-gradient(90deg, transparent 0 44px, rgba(0,0,0,.12) 44px 48px);
+    }
+
+    .scene.desert {
+      background:
+        linear-gradient(#74b8df 0 52%, #dfc56b 52% 66%, #9d7439 66% 78%, #3c2a1f 78%),
+        repeating-linear-gradient(90deg, transparent 0 52px, rgba(92,57,25,.16) 52px 56px);
+    }
+
+    .scene.jungle {
+      background:
+        linear-gradient(#3d7fa7 0 42%, #245f3a 42% 56%, #385421 56% 64%, #4b3426 64% 76%, #241c18 76%),
+        repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 8px, transparent 8px 56px);
+    }
+
+    .sun {
+      position: absolute;
+      top: 48px;
+      right: 88px;
+      width: 46px;
+      height: 46px;
+      background: #f5c542;
+      border: var(--pixel) solid #fff0a7;
+      box-shadow: 0 0 0 8px rgba(245,197,66,.15);
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 154px;
+      width: 34px;
+      height: 86px;
+      background: #6f4726;
+      border: var(--pixel) solid #2e1d12;
+    }
+
+    .tree::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: -56px;
+      width: 102px;
+      height: 72px;
+      background: #247a3a;
+      border: var(--pixel) solid #154723;
+      box-shadow: inset -12px -12px 0 rgba(0,0,0,.18);
+    }
+
+    .tree.one {
+      left: 12%;
+    }
+
+    .tree.two {
+      right: 14%;
+      transform: scale(.86);
+    }
+
+    .scene.desert .tree {
+      width: 26px;
+      height: 100px;
+      background: #2f8d4f;
+      border-color: #18512f;
+      box-shadow: 18px 28px 0 -4px #2f8d4f, -18px 40px 0 -4px #2f8d4f;
+    }
+
+    .scene.desert .tree::before {
+      left: 7px;
+      top: 18px;
+      width: 12px;
+      height: 12px;
+      background: #e05e47;
+      border-color: #7d2e24;
+      box-shadow: 0 26px 0 #e05e47;
+    }
+
+    .scene.jungle .tree {
+      width: 44px;
+      height: 132px;
+      background: #4f321f;
+      border-color: #1b120c;
+    }
+
+    .scene.jungle .tree::before {
+      left: -54px;
+      top: -78px;
+      width: 150px;
+      height: 96px;
+      background: #176f37;
+      border-color: #0c3f20;
+      box-shadow:
+        inset -16px -16px 0 rgba(0,0,0,.2),
+        34px 34px 0 -10px #1f8b43,
+        -28px 26px 0 -12px #115c2d;
+    }
+
+    .biome-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .decor {
+      position: absolute;
+      bottom: 154px;
+    }
+
+    .decor.bush {
+      width: 52px;
+      height: 26px;
+      background: #2f8c45;
+      border: var(--pixel) solid #174d27;
+      box-shadow: inset -8px -8px 0 rgba(0,0,0,.18);
+    }
+
+    .decor.cactus {
+      width: 22px;
+      height: 72px;
+      background: #2f8d4f;
+      border: var(--pixel) solid #18512f;
+      box-shadow: 18px 24px 0 -4px #2f8d4f;
+    }
+
+    .decor.vine {
+      width: 12px;
+      height: 118px;
+      background: #1e8b41;
+      border-left: 3px solid #0c3f20;
+      border-right: 3px solid #0c3f20;
+    }
+
+    .decor.rock {
+      width: 58px;
+      height: 30px;
+      background: #7d7565;
+      border: var(--pixel) solid #3a342d;
+      clip-path: polygon(12% 100%, 0 45%, 28% 0, 72% 8%, 100% 52%, 88% 100%);
+    }
+
+    .block-row {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 154px;
+      display: grid;
+      grid-template-columns: repeat(18, 1fr);
+      border-top: var(--pixel) solid #86c66c;
+    }
+
+    .block {
+      border-right: 2px solid rgba(0,0,0,.24);
+      border-bottom: 2px solid rgba(0,0,0,.24);
+      background: #6b4931;
+      box-shadow: inset -8px -8px 0 rgba(0,0,0,.12);
+    }
+
+    .block.grass {
+      background: linear-gradient(#4f9d4e 0 28%, #6b4931 28%);
+    }
+
+    .block.stone {
+      background: #70747a;
+    }
+
+    .block.ore {
+      background:
+        radial-gradient(circle at 35% 35%, #62c5d9 0 5px, transparent 6px),
+        #70747a;
+    }
+
+    .block.sand {
+      background: #d8bd68;
+    }
+
+    .block.clay {
+      background: #9b733b;
+    }
+
+    .block.moss {
+      background: linear-gradient(#237c3c 0 42%, #4b3426 42%);
+    }
+
+    .scene.desert .sun {
+      width: 58px;
+      height: 58px;
+      background: #ffcf4f;
+      border-color: #fff2a4;
+    }
+
+    .scene.jungle .sun {
+      opacity: .55;
+    }
+
+    .bat-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 7;
+    }
+
+    .bat {
+      position: absolute;
+      width: 42px;
+      height: 26px;
+      background: #27212e;
+      border: 3px solid #08070a;
+      box-shadow: inset -6px -6px 0 rgba(0,0,0,.28);
+    }
+
+    .bat::before,
+    .bat::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      width: 28px;
+      height: 16px;
+      background: #332a42;
+      border: 3px solid #08070a;
+    }
+
+    .bat::before {
+      left: -24px;
+      clip-path: polygon(0 0, 100% 28%, 100% 100%, 28% 68%);
+    }
+
+    .bat::after {
+      right: -24px;
+      clip-path: polygon(0 28%, 100% 0, 72% 68%, 0 100%);
+    }
+
+    .bat .eye-dot {
+      position: absolute;
+      top: 8px;
+      left: 12px;
+      width: 5px;
+      height: 5px;
+      background: #ffdf66;
+      box-shadow: 12px 0 0 #ffdf66;
+      z-index: 2;
+    }
+
+    .bat.hit {
+      filter: brightness(1.8) saturate(1.6);
+    }
+
+    .player-wrap {
+      position: absolute;
+      left: 45%;
+      bottom: 144px;
+      width: 116px;
+      height: 170px;
+      transition: transform .08s linear;
+    }
+
+    .player-wrap.facing-left {
+      transform: scaleX(-1);
+    }
+
+    .player-wrap.facing-left .nameplate {
+      transform: translateX(-50%) scaleX(-1);
+    }
+
+    .player-wrap .avatar {
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      transform: scale(1.12);
+      transform-origin: bottom left;
+    }
+
+    .nameplate {
+      position: absolute;
+      left: 50%;
+      bottom: 136px;
+      transform: translateX(-50%);
+      padding: 4px 7px;
+      color: #111822;
+      background: #f3ead7;
+      border: 3px solid #111822;
+      font-size: 12px;
+      white-space: nowrap;
+      z-index: 8;
+    }
+
+    .remote-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .remote-player {
+      position: absolute;
+      bottom: 144px;
+      width: 116px;
+      height: 170px;
+      opacity: .96;
+    }
+
+    .remote-player.facing-left {
+      transform: scaleX(-1);
+    }
+
+    .remote-player.facing-left .nameplate,
+    .remote-player.facing-left .remote-health {
+      transform: translateX(-50%) scaleX(-1);
+    }
+
+    .remote-player .avatar {
+      position: absolute;
+      left: 14px;
+      bottom: 0;
+      transform: scale(1.12);
+      transform-origin: bottom left;
+    }
+
+    .remote-player.hit {
+      filter: brightness(1.45) saturate(1.5);
+    }
+
+    .remote-player.dead {
+      opacity: .45;
+      filter: grayscale(.8);
+    }
+
+    .remote-health {
+      position: absolute;
+      left: 50%;
+      bottom: 126px;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 10px;
+      background: #251016;
+      border: 2px solid #e8adb0;
+      z-index: 8;
+    }
+
+    .remote-health span {
+      display: block;
+      height: 100%;
+      background: #ff5c5c;
+    }
+
+    .sword {
+      position: absolute;
+      left: 78px;
+      bottom: 54px;
+      width: 14px;
+      height: 80px;
+      background: #cfd8dc;
+      border: var(--pixel) solid #30343a;
+      transform: rotate(42deg);
+      transform-origin: bottom center;
+      box-shadow: inset -4px 0 0 #87949c;
+    }
+
+    .sword::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      bottom: -12px;
+      width: 42px;
+      height: 12px;
+      background: #b9862f;
+      border: var(--pixel) solid #3b2a12;
+    }
+
+    .sword::after {
+      content: "";
+      position: absolute;
+      left: 1px;
+      top: -18px;
+      width: 4px;
+      height: 18px;
+      background: #eef8fb;
+      border: var(--pixel) solid #30343a;
+    }
+
+    .slash {
+      position: absolute;
+      left: 74px;
+      bottom: 76px;
+      width: 72px;
+      height: 72px;
+      border-top: var(--pixel) solid rgba(255, 255, 255, .9);
+      border-right: var(--pixel) solid rgba(255, 255, 255, .9);
+      opacity: 0;
+      transform: rotate(18deg);
+    }
+
+    .controls-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 168px;
+      z-index: 6;
+      padding: 8px 10px;
+      color: var(--text);
+      background: rgba(15, 22, 32, .9);
+      border: var(--pixel) solid #4f5b6b;
+      font-size: 13px;
+    }
+
+    .player-wrap.attack .sword {
+      animation: swing .22s steps(3) both;
+    }
+
+    .player-wrap.attack .slash {
+      animation: flash .22s steps(2) both;
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(42deg); }
+      50% { transform: rotate(84deg) translateX(10px); }
+      100% { transform: rotate(42deg); }
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 0; }
+      45% { opacity: 1; }
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      transform: translateX(-50%);
+      max-width: calc(100% - 32px);
+      padding: 12px 16px;
+      color: #111822;
+      background: var(--gold);
+      border: var(--pixel) solid #fff0a7;
+      box-shadow: 5px 5px 0 var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .15s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .panel:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .app {
+        width: min(100% - 20px, 1180px);
+        margin-top: 12px;
+      }
+
+      header, .shell, .create-grid, .actions {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: grid;
+        align-items: start;
+      }
+
+      .panel:last-child {
+        grid-column: auto;
+      }
+
+      .version {
+        justify-self: start;
+      }
+
+      .world {
+        grid-template-columns: 50px 1fr;
+      }
+
+      .pill {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .hud {
+        grid-template-columns: 1fr;
+      }
+
+      .join-row {
+        grid-template-columns: 1fr;
+      }
+
+      .player-wrap {
+        left: 34%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="ground"></div>
+
+  <main class="app">
+    <header>
+      <div>
+        <h1>Derin Dünya</h1>
+        <p class="tagline">Açık dünya piksel macerası için giriş ve dünya yaratma prototipi.</p>
+      </div>
+      <div class="version">Alpha Kapısı v0.1</div>
+    </header>
+
+    <section class="shell" aria-label="Oyun başlangıç ekranı">
+      <aside class="panel">
+        <h2 class="panel-title">Karakter</h2>
+        <div class="panel-body">
+          <div class="hero-preview">
+            <div class="avatar" id="avatar" data-hat="beanie" data-top="shirt" data-pants="jeans" aria-hidden="true">
+              <div class="hat"></div>
+              <div class="hat-brim"></div>
+              <div class="helmet-shine"></div>
+              <div class="head"></div>
+              <div class="eye"></div>
+              <div class="body"></div>
+              <div class="legs"></div>
+              <div class="boots"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="playerName">Oyuncu adı</label>
+            <input id="playerName" maxlength="18" placeholder="Madenci">
+          </div>
+
+          <div class="field">
+            <label>Ten renkleri</label>
+            <div class="part-grid" id="skinOptions"></div>
+          </div>
+
+          <div class="field">
+            <label>Şapkalar ve başlıklar</label>
+            <div class="part-grid" id="hatOptions"></div>
+          </div>
+
+          <div class="field">
+            <label>Üst kıyafetler</label>
+            <div class="part-grid" id="topOptions"></div>
+          </div>
+
+          <div class="field">
+            <label>Alt kıyafetler</label>
+            <div class="part-grid" id="pantsOptions"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="panel">
+        <h2 class="panel-title">Dünyalar</h2>
+        <div class="panel-body">
+          <div class="world-list" id="worldList"></div>
+          <div class="lobby-box">
+            <label for="joinCode">Arkadaş oda kodu</label>
+            <div class="join-row">
+              <input id="joinCode" maxlength="6" placeholder="ABC123">
+              <button class="btn secondary" id="joinRoom">Katıl</button>
+            </div>
+            <p class="notice">Dünyayı yaratınca oda kodu oluşur. Arkadaşın aynı LAN üzerinden bu kodla odaya katılabilir.</p>
+          </div>
+          <button class="btn enter" id="enterWorld">Dünyaya Gir</button>
+          <p class="notice">Bu ekranda oluşturulan dünyalar tarayıcı hafızasına kaydedilir. Seçili dünya oyun ekranına aktarılır.</p>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2 class="panel-title">Dünya Yarat</h2>
+        <div class="panel-body">
+          <div class="create-grid">
+            <div class="field wide">
+              <label for="worldName">Dünya adı</label>
+              <input id="worldName" maxlength="22" placeholder="Yeni Dünya">
+            </div>
+            <div class="field">
+              <label for="worldSize">Boyut</label>
+              <select id="worldSize">
+                <option value="Küçük">Küçük</option>
+                <option value="Orta" selected>Orta</option>
+                <option value="Büyük">Büyük</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="worldMode">Zorluk</label>
+              <select id="worldMode">
+                <option value="Rahat">Rahat</option>
+                <option value="Normal" selected>Normal</option>
+                <option value="Zorlu">Zorlu</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label for="mainBiome">Başlangıç biyomu</label>
+              <select id="mainBiome">
+                <option value="forest" selected>Orman</option>
+                <option value="desert">Çöl</option>
+                <option value="snow">Karlı Bölge</option>
+                <option value="jungle">Vahşi Orman</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="createWorld">Yarat</button>
+            <button class="btn danger" id="deleteWorld">Sil</button>
+          </div>
+
+          <div class="detail-card" id="worldDetails" aria-live="polite"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <section class="game-screen" aria-label="Oyun ekranı">
+    <div class="hud">
+      <div class="health-wrap">
+        <span class="health-label">Can</span>
+        <div class="health-bar" aria-label="Can barı">
+          <div class="health-fill" id="healthFill"></div>
+        </div>
+        <strong id="healthText">100/100</strong>
+      </div>
+      <div class="hud-chip" id="hudWorld">Dünya: -</div>
+      <div class="hud-chip" id="hudRoom">Oda: -</div>
+      <button class="btn secondary" id="backToMenu">Menü</button>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="sun"></div>
+      <div class="tree one"></div>
+      <div class="tree two"></div>
+      <div class="biome-decor" id="biomeDecor"></div>
+      <div class="controls-hint">A/D: hareket • Space: zıpla • Mouse: kılıç</div>
+      <div class="remote-layer" id="remoteLayer"></div>
+      <div class="bat-layer" id="batLayer"></div>
+      <div class="player-wrap" id="playerWrap">
+        <div class="nameplate" id="playerNameplate">Sen</div>
+        <div class="avatar game-avatar" id="gameAvatar" data-hat="beanie" data-top="shirt" data-pants="jeans" aria-hidden="true">
+          <div class="hat"></div>
+          <div class="hat-brim"></div>
+          <div class="helmet-shine"></div>
+          <div class="head"></div>
+          <div class="eye"></div>
+          <div class="body"></div>
+          <div class="legs"></div>
+          <div class="boots"></div>
+        </div>
+        <div class="sword" aria-hidden="true"></div>
+        <div class="slash" aria-hidden="true"></div>
+      </div>
+      <div class="block-row" id="blockRow" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const characterParts = {
+      skin: [
+        { id: "peach", main: "#f1b58f" },
+        { id: "tan", main: "#c98955" },
+        { id: "brown", main: "#8d5837" },
+        { id: "olive", main: "#8d843b" },
+        { id: "dark", main: "#5a3424" }
+      ],
+      hat: [
+        { id: "beanie", main: "#d9252a", accent: "#f04034" },
+        { id: "cap", main: "#136ac5", accent: "#1c8fe8" },
+        { id: "cowboy", main: "#8a5a2b", accent: "#9a642f" },
+        { id: "wizard", main: "#7a37c7", accent: "#8e45dd" },
+        { id: "helmet", main: "#8d9ba2", accent: "#6f7b82" }
+      ],
+      top: [
+        { id: "shirt", main: "#26b84b" },
+        { id: "hoodie", main: "#f0ca17" },
+        { id: "jacket", main: "#1f78cf" },
+        { id: "armor", main: "#e86d1f" },
+        { id: "tunic", main: "#f6f4ec" }
+      ],
+      pants: [
+        { id: "jeans", main: "#2f83bd" },
+        { id: "brown", main: "#865524" },
+        { id: "robe", main: "#8b8f92" },
+        { id: "cargo", main: "#5b7f35" },
+        { id: "black", main: "#17191c" }
+      ]
+    };
+    const biomeNames = {
+      forest: "Orman",
+      desert: "Çöl",
+      snow: "Karlı Bölge",
+      jungle: "Vahşi Orman"
+    };
+    const storageKey = "derin-dunya-start";
+
+    const state = loadState();
+    const playerName = document.querySelector("#playerName");
+    const avatar = document.querySelector("#avatar");
+    const optionRoots = {
+      skin: document.querySelector("#skinOptions"),
+      hat: document.querySelector("#hatOptions"),
+      top: document.querySelector("#topOptions"),
+      pants: document.querySelector("#pantsOptions")
+    };
+    const worldList = document.querySelector("#worldList");
+    const worldDetails = document.querySelector("#worldDetails");
+    const worldName = document.querySelector("#worldName");
+    const worldSize = document.querySelector("#worldSize");
+    const worldMode = document.querySelector("#worldMode");
+    const mainBiome = document.querySelector("#mainBiome");
+    const joinCode = document.querySelector("#joinCode");
+    const toast = document.querySelector("#toast");
+    const healthFill = document.querySelector("#healthFill");
+    const healthText = document.querySelector("#healthText");
+    const hudWorld = document.querySelector("#hudWorld");
+    const hudRoom = document.querySelector("#hudRoom");
+    const scene = document.querySelector("#scene");
+    const biomeDecor = document.querySelector("#biomeDecor");
+    const blockRow = document.querySelector("#blockRow");
+    const playerWrap = document.querySelector("#playerWrap");
+    const playerNameplate = document.querySelector("#playerNameplate");
+    const gameAvatar = document.querySelector("#gameAvatar");
+    const remoteLayer = document.querySelector("#remoteLayer");
+    const batLayer = document.querySelector("#batLayer");
+    const keys = new Set();
+    const game = {
+      active: false,
+      roomCode: null,
+      world: null,
+      x: 360,
+      y: 0,
+      vy: 0,
+      facing: "right",
+      health: 100,
+      loopId: null,
+      syncId: null
+    };
+    const bats = [];
+    let batSpawnTimer = 0;
+    let batId = 0;
+
+    playerName.value = state.player.name;
+    applyCharacter();
+    renderPartOptions();
+    renderWorlds();
+    renderDetails();
+
+    playerName.addEventListener("input", () => {
+      state.player.name = playerName.value.trim() || "Madenci";
+      saveState();
+    });
+
+    document.querySelector("#createWorld").addEventListener("click", async () => {
+      const name = worldName.value.trim() || randomWorldName();
+      const world = {
+        id: globalThis.crypto && crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        name,
+        size: worldSize.value,
+        mode: worldMode.value,
+        biome: mainBiome.value,
+        seed: Math.floor(100000 + Math.random() * 899999),
+        roomCode: makeRoomCode(),
+        createdAt: new Date().toLocaleDateString("tr-TR"),
+        players: 1
+      };
+
+      state.worlds.unshift(world);
+      state.selectedWorldId = world.id;
+      worldName.value = "";
+      saveState();
+      renderWorlds();
+      renderDetails();
+      await publishRoom(world);
+      showToast(`${name} yaratıldı. Oda kodu: ${world.roomCode}`);
+    });
+
+    document.querySelector("#deleteWorld").addEventListener("click", () => {
+      if (!state.selectedWorldId) {
+        showToast("Silmek için önce bir dünya seç.");
+        return;
+      }
+
+      const selected = getSelectedWorld();
+      state.worlds = state.worlds.filter((world) => world.id !== state.selectedWorldId);
+      state.selectedWorldId = state.worlds[0]?.id || null;
+      saveState();
+      renderWorlds();
+      renderDetails();
+      showToast(`${selected.name} silindi.`);
+    });
+
+    document.querySelector("#joinRoom").addEventListener("click", async () => {
+      const code = joinCode.value.trim().toUpperCase();
+      const found = state.worlds.find((world) => world.roomCode === code);
+      if (!code) {
+        showToast("Arkadaşının oda kodunu yaz.");
+        return;
+      }
+      const room = await joinRemoteRoom(code);
+      if (room?.world) {
+        const remoteWorld = {
+          ...room.world,
+          players: room.players.length,
+          roomCode: room.code
+        };
+        const existingIndex = state.worlds.findIndex((world) => world.roomCode === room.code);
+        if (existingIndex >= 0) {
+          state.worlds[existingIndex] = { ...state.worlds[existingIndex], ...remoteWorld };
+        } else {
+          state.worlds.unshift(remoteWorld);
+        }
+        state.selectedWorldId = remoteWorld.id;
+        saveState();
+        renderWorlds();
+        renderDetails();
+        showToast(`${remoteWorld.name} odasına katıldın.`);
+        return;
+      }
+      if (!found) {
+        showToast("Bu kodla kayıtlı dünya bulunamadı.");
+        return;
+      }
+      state.selectedWorldId = found.id;
+      found.players = Math.min(8, Math.max(found.players || 1, 2));
+      saveState();
+      renderWorlds();
+      renderDetails();
+      showToast(`${found.name} lobisine katıldın.`);
+    });
+
+    document.querySelector("#enterWorld").addEventListener("click", () => {
+      const selected = getSelectedWorld();
+      if (!selected) {
+        showToast("Önce bir dünya yarat veya seç.");
+        return;
+      }
+      startGame(selected);
+    });
+
+    document.querySelector("#backToMenu").addEventListener("click", () => {
+      stopGameLoops();
+      document.body.classList.remove("in-game");
+      showToast("Menüye dönüldü.");
+    });
+
+    document.querySelector("#scene").addEventListener("click", () => {
+      attack();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (isTypingTarget(event.target)) return;
+      if (!game.active) return;
+      const key = event.key.toLowerCase();
+      if (["a", "d", " "].includes(key)) event.preventDefault();
+      if (key === " ") {
+        jump();
+        return;
+      }
+      keys.add(key);
+    });
+
+    window.addEventListener("keyup", (event) => {
+      if (isTypingTarget(event.target) || !game.active) return;
+      keys.delete(event.key.toLowerCase());
+    });
+
+    function loadState() {
+      const fallback = {
+        player: {
+          id: makePlayerId(),
+          name: "Madenci",
+          skin: "peach",
+          hat: "beanie",
+          top: "shirt",
+          pants: "jeans"
+        },
+        selectedWorldId: null,
+        worlds: []
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        const loaded = { ...fallback, ...saved };
+        loaded.player = { ...fallback.player, ...saved?.player };
+        loaded.player.id = loaded.player.id || makePlayerId();
+        loaded.worlds = (loaded.worlds || []).map((world) => ({
+          ...world,
+          roomCode: world.roomCode || makeRoomCode(),
+          players: world.players || 1
+        }));
+        return loaded;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+    }
+
+    function setPart(type, id) {
+      state.player[type] = id;
+      saveState();
+      applyCharacter();
+      renderPartOptions();
+    }
+
+    function applyCharacter() {
+      const skin = findPart("skin", state.player.skin);
+      const hat = findPart("hat", state.player.hat);
+      const top = findPart("top", state.player.top);
+      const pants = findPart("pants", state.player.pants);
+
+      [avatar, gameAvatar].forEach((target) => {
+        target.dataset.hat = hat.id;
+        target.dataset.top = top.id;
+        target.dataset.pants = pants.id;
+        target.style.setProperty("--skin", skin.main);
+        target.style.setProperty("--hat-main", hat.main);
+        target.style.setProperty("--hat-accent", hat.accent || hat.main);
+        target.style.setProperty("--top-main", top.main);
+        target.style.setProperty("--pants-main", pants.main);
+      });
+    }
+
+    function renderPartOptions() {
+      Object.entries(optionRoots).forEach(([type, root]) => {
+        root.innerHTML = characterParts[type].map((part, index) => (
+          `<button class="part-option${state.player[type] === part.id ? " active" : ""}" data-type="${type}" data-id="${part.id}" data-kind="${type}" style="--main:${part.main};--accent:${part.accent || part.main}" aria-label="${type} ${index + 1} seç"></button>`
+        )).join("");
+
+        root.querySelectorAll("button").forEach((button) => {
+          button.addEventListener("click", () => setPart(button.dataset.type, button.dataset.id));
+        });
+      });
+    }
+
+    function findPart(type, id) {
+      return characterParts[type].find((part) => part.id === id) || characterParts[type][0];
+    }
+
+    function renderWorlds() {
+      if (!state.worlds.length) {
+        worldList.innerHTML = `<div class="empty">Henüz dünya yok.<br>Sağ panelden ilk dünyanı yarat.</div>`;
+        return;
+      }
+
+      worldList.innerHTML = state.worlds.map((world) => `
+        <article class="world${world.id === state.selectedWorldId ? " selected" : ""}" data-id="${world.id}">
+          <div class="world-icon ${world.biome}"></div>
+          <div>
+            <strong>${escapeHtml(world.name)}</strong>
+            <small>${biomeNames[world.biome]} • ${world.size} • ${world.mode}</small>
+          </div>
+          <span class="pill">${world.players}/8</span>
+        </article>
+      `).join("");
+
+      worldList.querySelectorAll(".world").forEach((card) => {
+        card.addEventListener("click", () => {
+          state.selectedWorldId = card.dataset.id;
+          saveState();
+          renderWorlds();
+          renderDetails();
+        });
+      });
+    }
+
+    function renderDetails() {
+      const selected = getSelectedWorld();
+      if (!selected) {
+        worldDetails.innerHTML = `
+          <h3>Seçili Dünya Yok</h3>
+          <p class="notice">Bir dünya yarattığında biyom, seed, oyuncu kapasitesi ve ayarlar burada görünecek.</p>
+        `;
+        return;
+      }
+
+      worldDetails.innerHTML = `
+        <h3>${escapeHtml(selected.name)}</h3>
+        <div class="stat"><span>Biyom</span><b>${biomeNames[selected.biome]}</b></div>
+        <div class="stat"><span>Boyut</span><b>${selected.size}</b></div>
+        <div class="stat"><span>Zorluk</span><b>${selected.mode}</b></div>
+        <div class="stat"><span>Seed</span><b>${selected.seed}</b></div>
+        <div class="stat"><span>Oda Kodu</span><b>${selected.roomCode || "YOK"}</b></div>
+        <div class="stat"><span>Kuruluş</span><b>${selected.createdAt}</b></div>
+        <div class="room-code"><span>${selected.roomCode || "YOK"}</span><small>${selected.players || 1}/8</small></div>
+        <div class="slots">
+          ${renderSlots(selected.players || 1)}
+        </div>
+      `;
+    }
+
+    function renderSlots(count) {
+      return Array.from({ length: 8 }, (_, index) => (
+        `<div class="slot${index < count ? " ready" : ""}">${index === 0 ? escapeHtml(state.player.name || "Sen") : index < count ? "Arkadaş" : "Boş"}</div>`
+      )).join("");
+    }
+
+    function startGame(world) {
+      game.world = world;
+      game.roomCode = world.roomCode;
+      game.health = getSpawnHealth();
+      game.x = state.player.x ?? 360;
+      game.y = state.player.y ?? 0;
+      game.vy = 0;
+      game.facing = state.player.facing || "right";
+      game.active = true;
+      keys.clear();
+      saveState();
+      applyCharacter();
+      renderBiome(world);
+      updateHud(world);
+      updatePlayerPosition();
+      document.body.classList.add("in-game");
+      joinCurrentRoom().then((room) => {
+        if (room) syncFromRoom(room);
+      });
+      startGameLoops();
+      showToast("A/D ile hareket et, Space ile zıpla, mouse ile saldır.");
+    }
+
+    function updateHud(world) {
+      const health = game.health ?? state.health ?? 100;
+      healthFill.style.width = `${health}%`;
+      healthText.textContent = `${health}/100`;
+      hudWorld.textContent = `Dünya: ${world.name}`;
+      hudRoom.textContent = `Oda: ${world.roomCode || "YOK"}`;
+      playerNameplate.textContent = state.player.name || "Sen";
+    }
+
+    function renderBlocks(world) {
+      const pattern = world.biome === "desert"
+        ? ["sand", "sand", "clay", "sand", "stone", "ore"]
+        : world.biome === "jungle"
+          ? ["moss", "moss", "moss", "stone", "ore", "moss"]
+          : world.biome === "snow"
+            ? ["grass", "grass", "stone", "ore", "stone", "grass"]
+            : ["grass", "grass", "grass", "stone", "ore", "stone"];
+      blockRow.innerHTML = Array.from({ length: 18 }, (_, index) => (
+        `<div class="block ${pattern[index % pattern.length]}"></div>`
+      )).join("");
+    }
+
+    function renderBiome(world) {
+      scene.classList.remove("forest", "desert", "jungle", "snow");
+      scene.classList.add(world.biome || "forest");
+      renderBlocks(world);
+      clearBats();
+
+      const decor = {
+        forest: [
+          ["bush", 7], ["bush", 31], ["rock", 68], ["bush", 82]
+        ],
+        desert: [
+          ["cactus", 10], ["rock", 33], ["cactus", 58], ["rock", 80]
+        ],
+        jungle: [
+          ["vine", 18], ["bush", 28], ["vine", 48], ["bush", 64], ["vine", 76]
+        ],
+        snow: [
+          ["rock", 18], ["rock", 72]
+        ]
+      }[world.biome] || [];
+
+      biomeDecor.innerHTML = decor.map(([type, left]) => (
+        `<div class="decor ${type}" style="left:${left}%"></div>`
+      )).join("");
+    }
+
+    async function publishRoom(world) {
+      if (!hasServerApi()) return null;
+      try {
+        const response = await fetch("/api/rooms", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            world,
+            roomCode: world.roomCode,
+            playerId: state.player.id,
+            playerName: state.player.name,
+            character: getCharacterState(),
+            x: state.player.x ?? 360,
+            y: state.player.y ?? 0,
+            facing: state.player.facing || "right",
+            health: getSpawnHealth()
+          })
+        });
+        return response.ok ? response.json() : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function joinRemoteRoom(code, respawn = false) {
+      if (!hasServerApi()) return null;
+      try {
+        const response = await fetch(`/api/rooms/${encodeURIComponent(code)}/join`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            playerId: state.player.id,
+            playerName: state.player.name,
+            character: getCharacterState(),
+            x: state.player.x ?? 480,
+            y: state.player.y ?? 0,
+            facing: state.player.facing || "right",
+            health: getSpawnHealth(),
+            respawn
+          })
+        });
+        return response.ok ? response.json() : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function hasServerApi() {
+      return location.protocol === "http:" || location.protocol === "https:";
+    }
+
+    function isTypingTarget(target) {
+      return target && target.closest && target.closest("input, select, textarea, button");
+    }
+
+    function getSpawnHealth() {
+      const health = Number.isFinite(state.health) ? state.health : 100;
+      return health > 0 ? health : 100;
+    }
+
+    function startGameLoops() {
+      stopGameLoops();
+      game.active = true;
+      game.loopId = setInterval(tickMovement, 33);
+      game.syncId = setInterval(syncState, 120);
+      syncState();
+    }
+
+    function stopGameLoops() {
+      clearInterval(game.loopId);
+      clearInterval(game.syncId);
+      game.loopId = null;
+      game.syncId = null;
+      game.active = false;
+      keys.clear();
+      clearBats();
+    }
+
+    function tickMovement() {
+      if (!game.active || game.health <= 0) return;
+      const speed = 7;
+      let dx = 0;
+      if (keys.has("a")) dx -= speed;
+      if (keys.has("d")) dx += speed;
+      game.vy -= 1.1;
+      game.x = clamp(game.x + dx, 20, getSceneWidth() - 130);
+      game.y = Math.max(0, game.y + game.vy);
+      if (game.y === 0 && game.vy < 0) game.vy = 0;
+      if (dx < 0) game.facing = "left";
+      if (dx > 0) game.facing = "right";
+      updatePlayerPosition();
+      updateBats();
+    }
+
+    function jump() {
+      if (!game.active || game.health <= 0) return;
+      if (game.y > 0) return;
+      game.vy = 18;
+      updatePlayerPosition();
+    }
+
+    function updatePlayerPosition() {
+      playerWrap.style.left = `${game.x}px`;
+      playerWrap.style.bottom = `${144 + game.y}px`;
+      playerWrap.classList.toggle("facing-left", game.facing === "left");
+      state.player.x = game.x;
+      state.player.y = game.y;
+      state.player.facing = game.facing;
+      state.health = game.health;
+    }
+
+    async function joinCurrentRoom() {
+      if (!hasServerApi() || !game.roomCode) return null;
+      const room = await joinRemoteRoom(game.roomCode, true);
+      return room;
+    }
+
+    async function syncState() {
+      if (!game.active || !hasServerApi() || !game.roomCode) return;
+      try {
+        const response = await fetch(`/api/rooms/${encodeURIComponent(game.roomCode)}/state`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            playerId: state.player.id,
+            playerName: state.player.name,
+            character: getCharacterState(),
+            x: game.x,
+            y: game.y,
+            facing: game.facing,
+            health: game.health
+          })
+        });
+        if (response.ok) {
+          syncFromRoom(await response.json());
+        }
+      } catch {
+        showToast("Sunucu bağlantısı bekleniyor.");
+      }
+    }
+
+    async function attack() {
+      if (!game.active || game.health <= 0) return;
+      playerWrap.classList.remove("attack");
+      void playerWrap.offsetWidth;
+      playerWrap.classList.add("attack");
+      strikeBats();
+      if (!hasServerApi() || !game.roomCode) return;
+      try {
+        const response = await fetch(`/api/rooms/${encodeURIComponent(game.roomCode)}/attack`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ playerId: state.player.id })
+        });
+        if (response.ok) {
+          syncFromRoom(await response.json());
+        }
+      } catch {
+        showToast("Saldırı sunucuya ulaşmadı.");
+      }
+    }
+
+    function syncFromRoom(room) {
+      if (!room?.players) return;
+      const me = room.players.find((player) => player.id === state.player.id);
+      if (me) {
+        game.health = me.health;
+        state.health = me.health;
+        updateHud(game.world || room.world);
+        if (me.health <= 0) showToast("Yenildin. Menüden yeniden girebilirsin.");
+      }
+      renderRemotePlayers(room.players.filter((player) => player.id !== state.player.id));
+    }
+
+    function updateBats() {
+      if (game.world?.biome !== "jungle") {
+        clearBats();
+        return;
+      }
+
+      batSpawnTimer += 1;
+      if (batSpawnTimer >= 150) {
+        batSpawnTimer = 0;
+        spawnBat();
+      }
+
+      bats.forEach((bat) => {
+        if (bat.dead) return;
+        const playerCenter = game.x + 58;
+        const targetY = 88 + Math.sin((Date.now() + bat.id * 200) / 260) * 26;
+
+        if (bat.phase === "attack") {
+          bat.x += Math.sign(playerCenter - bat.x) * bat.speed;
+          bat.y += Math.sign(targetY - bat.y) * Math.max(1.2, bat.speed * .55);
+
+          const close = Math.abs(bat.x - playerCenter) < 46 && Math.abs(bat.y - (game.y + 88)) < 62;
+          if (close && Date.now() - bat.lastBite > 900) {
+            bat.lastBite = Date.now();
+            game.health = Math.max(0, game.health - 8);
+            state.health = game.health;
+            updateHud(game.world);
+            showToast("Yarasa ısırdı! Can -8");
+            if (game.health <= 0) {
+              showToast("Yarasalar seni düşürdü.");
+            }
+            bat.phase = "flee";
+          }
+        } else {
+          bat.x += bat.fromLeft ? -bat.speed * 1.35 : bat.speed * 1.35;
+          bat.y += Math.sin(Date.now() / 180 + bat.id) * 1.2;
+        }
+      });
+
+      for (let index = bats.length - 1; index >= 0; index -= 1) {
+        const bat = bats[index];
+        if (bat.deadAt && Date.now() - bat.deadAt > 350) bats.splice(index, 1);
+        if (bat.x < -120 || bat.x > getSceneWidth() + 120) bats.splice(index, 1);
+      }
+
+      renderBats();
+    }
+
+    function spawnBat() {
+      const fromLeft = Math.random() > .5;
+      bats.push({
+        id: batId += 1,
+        x: fromLeft ? -50 : getSceneWidth() + 50,
+        y: 110 + Math.random() * 120,
+        speed: 2.8 + Math.random() * 1.8,
+        fromLeft,
+        phase: "attack",
+        lastBite: 0,
+        dead: false,
+        deadAt: null
+      });
+    }
+
+    function strikeBats() {
+      if (game.world?.biome !== "jungle") return;
+      const swordReach = 108;
+      const playerCenter = game.x + 58;
+      bats.forEach((bat) => {
+        if (bat.dead) return;
+        const inFront = game.facing === "left"
+          ? bat.x < playerCenter
+          : bat.x > playerCenter;
+        const distance = Math.abs(bat.x - playerCenter);
+        const vertical = Math.abs(bat.y - (game.y + 96));
+        if (inFront && distance < swordReach && vertical < 82) {
+          bat.dead = true;
+          bat.deadAt = Date.now();
+          showToast("Yarasa kesildi.");
+        }
+      });
+      renderBats();
+    }
+
+    function renderBats() {
+      batLayer.innerHTML = bats.map((bat) => `
+        <div class="bat${bat.dead ? " hit" : ""}" style="left:${bat.x}px;bottom:${154 + bat.y}px;transform:${bat.fromLeft ? "scaleX(-1)" : "none"}">
+          <span class="eye-dot"></span>
+        </div>
+      `).join("");
+    }
+
+    function clearBats() {
+      bats.length = 0;
+      batSpawnTimer = 0;
+      batLayer.innerHTML = "";
+    }
+
+    function renderRemotePlayers(players) {
+      remoteLayer.innerHTML = players.map((player) => {
+        const character = normalizeCharacter(player.character);
+        const hit = Date.now() - (player.lastHitAt || 0) < 280;
+        return `
+          <div class="remote-player${player.facing === "left" ? " facing-left" : ""}${player.health <= 0 ? " dead" : ""}${hit ? " hit" : ""}" style="left:${clamp(player.x || 0, 20, getSceneWidth() - 130)}px;bottom:${144 + (player.y || 0)}px">
+            <div class="nameplate">${escapeHtml(player.name || "Arkadaş")}</div>
+            <div class="remote-health"><span style="width:${clamp(player.health ?? 100, 0, 100)}%"></span></div>
+            <div class="avatar" data-hat="${character.hat}" data-top="${character.top}" data-pants="${character.pants}" style="--skin:${character.skinColor};--hat-main:${character.hatMain};--hat-accent:${character.hatAccent};--top-main:${character.topMain};--pants-main:${character.pantsMain}">
+              <div class="hat"></div>
+              <div class="hat-brim"></div>
+              <div class="helmet-shine"></div>
+              <div class="head"></div>
+              <div class="eye"></div>
+              <div class="body"></div>
+              <div class="legs"></div>
+              <div class="boots"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getCharacterState() {
+      return {
+        skin: state.player.skin,
+        hat: state.player.hat,
+        top: state.player.top,
+        pants: state.player.pants
+      };
+    }
+
+    function normalizeCharacter(character = {}) {
+      const skin = findPart("skin", character.skin);
+      const hat = findPart("hat", character.hat);
+      const top = findPart("top", character.top);
+      const pants = findPart("pants", character.pants);
+      return {
+        skin: skin.id,
+        hat: hat.id,
+        top: top.id,
+        pants: pants.id,
+        skinColor: skin.main,
+        hatMain: hat.main,
+        hatAccent: hat.accent || hat.main,
+        topMain: top.main,
+        pantsMain: pants.main
+      };
+    }
+
+    function getSceneWidth() {
+      return document.querySelector("#scene").clientWidth || 1000;
+    }
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function getSelectedWorld() {
+      return state.worlds.find((world) => world.id === state.selectedWorldId) || null;
+    }
+
+    function randomWorldName() {
+      const first = ["Kök", "Kristal", "Sisli", "Derin", "Kızıl", "Yıldız"];
+      const second = ["Vadi", "Ocak", "Koru", "Geçit", "Mağara", "Kıyı"];
+      return `${pick(first)} ${pick(second)}`;
+    }
+
+    function makeRoomCode() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let index = 0; index < 6; index += 1) {
+        code += alphabet[Math.floor(Math.random() * alphabet.length)];
+      }
+      return code;
+    }
+
+    function makePlayerId() {
+      return `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function pick(items) {
+      return items[Math.floor(Math.random() * items.length)];
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>

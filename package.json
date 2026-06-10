@@ -1,0 +1,13 @@
+{
+  "name": "derin-dunya",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LAN ve internet uzerinden oda kodlu piksel oyun prototipi.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
